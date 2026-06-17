@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desert Shop</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body> 
+
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="#" class="logo-txt">
+                    Dessert<span>Hub.</span>
+                </a>
+            </div>
+
+            <ul class="navlist">  
+                <li><a href="index.html" class="navlinks active">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+                <li><a href="restaurant.html" class="navlinks">Restaurant</a></li>
+                <li><a href="Order.html" class="navlinks">Order</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="login.html" class="icon-link"><i class="fa-solid fa-user"></i></a>
+                <a href="Order.html" class="icon-link"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+
+            <div class="hamburger">
+                <div class="burger"></div>
+                <div class="burger"></div>
+                <div class="burger"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section container">
+            <div class="content">
+                <div class="watch">
+                    <a href="#" class="icon-link"><i class="fa-solid fa-play"></i></a>
+                    <h3>Watch video</h3>
+                </div>
+                <h1>From Our Oven To Your Heart, Sweetness In Every Bite!</h1>
+                <p>A quiet space where simple ingredients come together to create soft, comforting flavors. Each dessert is made with care, bringing a gentle touch of sweetness to your day.</p>
+                <div class="btn-container">
+                <a href="about.html" >
+                    <button class="button-fly">Read More</button>
+                </a>
+                <a href="menu.html" >
+                    <button class="button-fly" data-type="bordered-btn">Order Now</button>
+                </a>
+                </div>
+            </div>
+            <div class="image-container">
+                <img src="myimages/home cake.png">
+            </div>
+        </section>
+
+        <section class="other-section container"> 
+            <div class="column-container">
+                <h2>Welcome to Our Store</h2>
+                <div class="card-container">
+                    <a href="menu.html#cakes" class="card" data-type="category" style="text-decoration: none; color: inherit;"><img src="myimages/MyPinkCake.svg"><h4>Cakes</h4></a>
+                    <a href="menu.html#cupcakes" class="card" data-type="category" style="text-decoration: none; color: inherit;"><img src="myimages/MyPinkCupCake.svg"><h4>Cupcakes</h4></a>
+                    <a href="menu.html#cookies" class="card" data-type="category" style="text-decoration: none; color: inherit;"><img src="myimages/MyPinkCookies.svg"><h4>Cookies</h4></a>
+                    <a href="menu.html#pies" class="card" data-type="category" style="text-decoration: none; color: inherit;"><img src="myimages/MyPinkPie.svg"><h4>Pies</h4></a>
+                    <a href="menu.html#macarons" class="card" data-type="category" style="text-decoration: none; color: inherit;"><img src="myimages/macarons-svgrepo-com.svg"><h4>Macrons</h4></a>
+                </div>
+            </div>
+        </section>
+
+<!--About section-->
+<section class="other-section container">
+    <div class="row-container">
+        <div class="image-container">
+            <img src="myimages/delicious-cupcakes.jpg"> 
+        </div>
+        <div class="content">
+            <h2>About<br> 
+                <div class="About-logo">
+                    <a href="#" class="About-logo-txt">
+                        Dessert<span>Hub.</span>
+                    </a>
+                </div>
+            </h2>
+            <p>We have been dedicated to crafting high-quality desserts with passion and care for many years. Our focus is on using the finest ingredients to deliver fresh, delicious, and beautifully made sweets. Every product is prepared with attention to detail to ensure a consistent taste and a satisfying experience for our customers</p>
+            
+            <a href="about.html" > 
+                <button class="button-fly">Learn More</button>
+            </a>
+        </div>
+    </div>
+</section>
+ 
+<!--Featured Desserts-->
+        <section class="other-section">
+            <div class="column-container">
+                <h2>Our Featured Desserts</h2>
+                <p data-type="center-text">Explore our Featured Desserts, a handpicked selection made to delight every taste!</p>
+                <div class="cards-container2">
+                    
+                    <div class="cards" data-type="item" data-id="6">
+                        <div class="image-part"><img src="myimages/pink-birthday-cake-with-strawberries.jpg"></div>
+                        <div class="detail">
+                            <h4>Pink Birthday Cake</h4>
+                            <div class="size-options">
+                                <label class="option-item"><input type="radio" name="feat1" value="1" checked> <span>Piece: 50 EGP</span></label>
+                                <label class="option-item"><input type="radio" name="feat1" value="2"> <span>Full: 270 EGP</span></label>
+                            </div>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button>
+                                    <span class="qty-number">1</span>
+                                    <button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards" data-type="item" data-id="13">
+                        <div class="image-part"><img src="myimages/beautiful-delicious-warm-apple-pie.jpg"></div>
+                        <div class="detail">
+                            <h4>Apple Pie</h4>
+                            <div class="size-options">
+                                <label class="option-item"><input type="radio" name="feat2" value="1" checked> <span>Piece: 30 EGP</span></label>
+                                <label class="option-item"><input type="radio" name="feat2" value="2"> <span>Full: 120 EGP</span></label>
+                            </div>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button>
+                                    <span class="qty-number">1</span>
+                                    <button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards" data-type="item" data-id="23">
+                        <div class="image-part"><img src="myimages/delicious-cookies-arrangement.jpg"></div>
+                        <div class="detail">
+                            <p>30 EGP</p>
+                            <h4>Choco Chips</h4>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button><span class="qty-number">1</span><button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards" data-type="item" data-id="10">
+                        <div class="image-part"><img src="myimages/Pumpkin cupcakes.jpg"></div>
+                        <div class="detail">
+                            <p>50 EGP</p>
+                            <h4>Pumpkin Cupcake</h4>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button><span class="qty-number">1</span><button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards" data-type="item" data-id="19">
+                        <div class="image-part"><img src="myimages/Lavender Macrons.jpg"></div>
+                        <div class="detail">
+                            <p>40 EGP</p>
+                            <h4>Lavander Macaroons</h4>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button><span class="qty-number">1</span><button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards" data-type="item" data-id="9">
+                        <div class="image-part"><img src="myimages/Red Velvet.jpg"></div>
+                        <div class="detail">
+                            <p>35 EGP</p>
+                            <h4>Red Velvet Cupcake</h4>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button><span class="qty-number">1</span><button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards" data-type="item" data-id="25">
+                        <div class="image-part"><img src="myimages/Jam Cookies.jpg"></div>
+                        <div class="detail">
+                            <p>35 EGP</p>
+                            <h4>Jam Cookies</h4>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button><span class="qty-number">1</span><button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards" data-type="item" data-id="15">
+                        <div class="image-part"><img src="myimages/Pecan Pie.jpg"></div>
+                        <div class="detail">
+                            <h4>Pecan Pie</h4>
+                            <div class="size-options">
+                                <label class="option-item"><input type="radio" name="feat8" value="1" checked> <span>Piece: 35 EGP</span></label>
+                                <label class="option-item"><input type="radio" name="feat8" value="2"> <span>Full: 130 EGP</span></label>
+                            </div>
+                            <div class="add-to-cart-container">
+                                <div class="quantity-controls">
+                                    <button class="qty-btn minus">-</button>
+                                    <span class="qty-number">1</span>
+                                    <button class="qty-btn plus">+</button>
+                                </div>
+                                <button class="add-btn">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+<!--Best Sell section-->
+        <section class="other-section container">
+            <div class="row-container">
+                <div class="image-container">
+                    <img src="myimages/strawberry cake pink pastry.png.png">
+                </div>
+                <div class="content">
+                    <h2>Best Sell <br> Food In This Week!</h2>
+                    <div class="rating">
+                       <h4>45 EGP</h4> 
+                       <img src="myimages/five star.png">
+                    </div>
+                    <p>Discover our Best-Selling Desserts of the Week, a curated selection of irresistible treats that have captured the hearts and taste buds of our customers. From classic favorites to innovative creations, these desserts are crafted with the finest ingredients and a touch of sweetness in every bite. Indulge in the most popular choices that have become the talk of the town and experience pure delight with each delicious morsel.</p>
+                    <p>Enjoy our freshly made desserts, crafted to deliver the perfect taste in every bite. Treat yourself to a sweet moment this week!.</p>
+                    <a href="menu.html" >
+                     <button class="button-fly">Buy Now</button>
+                    </a>
+                </div>
+        </section>
+
+
+        <section class="other-section container">
+            <div class="column-container">
+                <h2>Subscribe Our Newsletter</h2>
+                <form class="from-container">
+                    <input type="email" placeholder="Email Address Here">
+                    <input type="submit" value="Subscribe" class="form-btn">
+                </form> 
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="column-container container">
+            <div class="cards-container3">
+            <div class="column">
+                <div class="logo">
+                    <a href="#" class="logo-txt">
+                        Dessert<span>Hub.</span>
+                    </a>
+                </div>
+                <p data-type="balanced-text">Indulge in the sweetness of life with our delicious desserts!</p>
+                <div class="icons">
+                    <a href="#" class="icon-link">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="icon-link">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="icon-link">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="icon-link">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="column">
+                <h4>Resources</h4>
+                <ul class="footer-list">
+                    <li>
+                        <a href="#">Resource</a>
+                    </li>
+                    <li>
+                        <a href="#">Contact Us</a>
+                    </li>
+                    <li>
+                        <a href="#">FAQ</a>
+                    </li>
+                    <li>
+                        <a href="#">Email Support</a>
+                    </li>
+                    <li>
+                        <a href="#">API Documentation</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="column">
+                <h4>Menu</h4>
+                <ul class="footer-list">
+                    <li>
+                        <a href="menu.html#cakes">Cakes</a>
+                    </li>
+                    <li>
+                        <a href="menu.html#cupcakes">Cupcakes</a>
+                    </li>
+                    <li>
+                        <a href="menu.html#cookies">Cookies</a>
+                    </li>
+                    <li>
+                        <a href="menu.html#pies">Pies</a>
+                    </li>
+                    <li>
+                        <a href="menu.html#macrons">Macrons</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="column">
+                <h4>Services</h4>
+                <ul class="footer-list">
+                    <li>
+                        <a href="#">Home Delivery</a>
+                    </li>
+                    <li>
+                        <a href="#">Office Delivery</a>
+                    </li>
+                    <li>
+                        <a href="#">Events</a>
+                    </li>
+                    <li>
+                        <a href="#">Birthday Parties</a>
+                    </li>
+                    <li>
+                        <a href="#">Restaurant</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="column">
+                <h4>Contact</h4>
+                <ul class="footer-list">
+                    <li>
+                        <a href="#">Baltim ,Kafr El-Sheikh</a>
+                    </li>
+                    <li>
+                        <a href="#">+20 109 128 4415</a>
+                    </li>
+                    <li>
+                        <a href="#">tasneemelmetwaly67@gmail.com</a>
+                    </li>
+                </ul>
+            </div>
+            </div>
+            <div class="line"></div>
+            <h4>
+                &copy; Copyright DessertHub All Rights Reserved.
+            </h4>
+        </div>
+    </footer>
+
+
+    <script>
+        document.querySelectorAll('.quantity-controls').forEach(control => {
+            const minusBtn = control.querySelector('.minus');
+            const plusBtn = control.querySelector('.plus');
+            const qtyNumber = control.querySelector('.qty-number');
+
+            minusBtn.addEventListener('click', () => {
+                let currentQty = parseInt(qtyNumber.innerText);
+                if (currentQty > 1) qtyNumber.innerText = currentQty - 1;
+            });
+
+            plusBtn.addEventListener('click', () => {
+                let currentQty = parseInt(qtyNumber.innerText);
+                qtyNumber.innerText = currentQty + 1;
+            });
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

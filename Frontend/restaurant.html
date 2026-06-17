@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desert Shop</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body> 
+
+    <!-- Header Part -->
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="#" class="logo-txt">
+                    Dessert<span>Hub.</span>
+                </a>
+            </div>
+
+            <ul class="navlist">  
+                <li>
+                     <a href="index.html" class="navlinks">
+                        Home
+                     </a>
+                </li>
+                 <li>
+                     <a href="about.html" class="navlinks">
+                        About
+                     </a>
+                </li>
+                <li>
+                     <a href="menu.html" class="navlinks">
+                        Menu
+                     </a>
+                </li>
+                <li>
+                     <a href="restaurant.html" class="navlinks active">
+                        Restaurant
+                     </a>
+                </li>
+                 <li>
+                     <a href="Order.html" class="navlinks">
+                        Order
+                     </a>
+                </li>
+                
+            </ul>
+            <div class="nav-icons">
+                <a href="login.html" class="icon-link">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+                <a href="Order.html" class="icon-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+            </div>
+
+            <div class="hamburger">
+                <div class="burger"></div>
+                <div class="burger"></div>
+                <div class="burger"></div>
+            </div>
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+        <section class="res-hero">
+            <div>
+                <h1>Experience Sweet Moments</h1>
+                <p>Enjoy our cozy atmosphere and fresh desserts</p>
+            </div>
+        </section>
+
+        <section class="amenities">
+            <div class="amenity-card">
+                <i class="fa-solid fa-wifi"></i>
+                <h3>Free Wi-Fi</h3>
+                <p>Perfect for working while enjoying your coffee.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-couch"></i>
+                <h3>Cozy Seating</h3>
+                <p>Comfortable sofas for long chats with friends.</p>
+            </div>
+            <div class="amenity-card">
+                <i class="fa-solid fa-music"></i>
+                <h3>Relaxing Music</h3>
+                <p>Soft jazz to keep your mood sweet and calm.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 style="text-align: center; margin-bottom: 30px;">Our Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="myimages/pink-resturant111111111.jpg"></div>
+                <div class="gallery-item"><img src="myimages/pink-resturant22222.jpg"></div>
+                <div class="gallery-item"><img src="myimages/pink-resturant3333333.jpg"></div>
+                <div class="gallery-item"><img src="myimages/pink-resturant444444.jpg"></div>
+            </div>
+        </section>
+
+        <section class="reservation-section">
+            <h2>Book a Table</h2>
+            <p>Planning a birthday party or a date? Reserve your spot now!</p>
+            <form class="res-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="date" required>
+                <input type="time" required>
+                <select>
+                    <option>2 Persons</option>
+                    <option>4 Persons</option>
+                    <option>6+ Persons</option>
+                </select>
+                <select>
+                    <option>Birthday Party</option>
+                    <option>Business Meeting</option>
+                    <option>Casual Date</option>
+                </select>
+                <button class="button-fly">Confirm Reservation</button>
+            </form>
+        </section>
+    <script src="main.js"></script>
+    </main>
+
+    <footer style="text-align: center; padding: 40px 0; background: #fae7e5; color: white; margin-top: 50px;">
+        <p>&copy; 2026 DessertHub. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

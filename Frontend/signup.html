@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - DessertHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    
+</head>
+<body>
+
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="index.html" class="logo-txt">Dessert<span>Hub.</span></a>
+            </div>
+            <ul class="navlist">  
+                <li><a href="index.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="signup-container">
+        <div class="signup-card">
+            <h2>Create Account</h2>
+            <p>Join our sweet community today!</p>
+            
+            <form onsubmit="register(event)">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input id="regName" type="text" placeholder="Full Name" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input id="regEmail" type="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input id="regPhone" type="tel" placeholder="Phone Number" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="regPassword" type="password" placeholder="Password" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <input type="password" placeholder="Confirm Password" required>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the Terms & Conditions</label>
+                </div>
+
+                <button type="submit" class="signup-btn">Sign Up</button>
+            </form>
+
+            <div class="extra-links">
+                <p>Already have an account? <a href="login.html">Login Here</a></p>
+            </div>
+        </div>
+    <script src="main.js"></script>
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: #777; font-size: 14px;">
+        <p>&copy; 2026 DessertHub. Made with ❤️ for dessert lovers.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+import pygame
+import math
+import random
+
+pygame.init()
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Galactic Queen")
+clock = pygame.time.Clock()
+
+COLORS = {
+    "space": (10, 10, 25),
+    "rocket_body": (255, 105, 180),
+    "rocket_dark": (199, 21, 133),
+    "rocket_wing": (255, 192, 203),
+    "window": (135, 206, 250),
+    "enemy": (144, 238, 144),
+    "bullet": (255, 255, 0),
+    "text": (230, 230, 250)
+}
+
+font_title = pygame.font.SysFont("Trebuchet MS", 60, bold=True)
+font_ui = pygame.font.SysFont("Trebuchet MS", 25, bold=True)
+
+class Bullet:
+    def __init__(self, x, y, angle):
+        self.x, self.y = x, y
+        self.vx = 18 * math.cos(angle)
+        self.vy = 18 * math.sin(angle)
+        self.alive = True
+    def update(self):
+        self.x += self.vx
+        self.y += self.vy
+        if not (0 <= self.x <= WIDTH and 0 <= self.y <= HEIGHT): self.alive = False
+    def draw(self):
+        pygame.draw.circle(screen, COLORS["bullet"], (int(self.x), int(self.y)), 5)
+
+class Enemy:
+    def __init__(self):
+        side = random.choice(['top', 'bottom', 'left', 'right'])
+        if side == 'top': self.x, self.y = random.randint(0, WIDTH), -50
+        elif side == 'bottom': self.x, self.y = random.randint(0, WIDTH), HEIGHT + 50
+        elif side == 'left': self.x, self.y = -50, random.randint(0, HEIGHT)
+        else: self.x, self.y = WIDTH + 50, random.randint(0, HEIGHT)
+        self.speed = random.uniform(2.0, 4.5)
+        self.alive = True
+    def update(self, tx, ty):
+        angle = math.atan2(ty - self.y, tx - self.x)
+        self.x += self.speed * math.cos(angle)
+        self.y += self.speed * math.sin(angle)
+    def draw(self):
+        pygame.draw.rect(screen, COLORS["enemy"], (self.x-15, self.y-15, 30, 30), border_radius=5)
+        pygame.draw.rect(screen, (255, 255, 255), (self.x-15, self.y-15, 30, 30), 2, border_radius=5)
+
+def draw_rocket(x, y, angle):
+    deg = -math.degrees(angle)
+    
+    wing_surf = pygame.Surface((60, 60), pygame.SRCALPHA)
+    pygame.draw.polygon(wing_surf, COLORS["rocket_wing"], [(30, 5), (55, 50), (5, 50)])
+    rot_wing = pygame.transform.rotate(wing_surf, deg - 90)
+    screen.blit(rot_wing, rot_wing.get_rect(center=(x, y)).topleft)
+
+    body_surf = pygame.Surface((60, 25), pygame.SRCALPHA)
+    pygame.draw.ellipse(body_surf, COLORS["rocket_body"], (0, 0, 60, 25))
+    pygame.draw.ellipse(body_surf, COLORS["rocket_dark"], (0, 0, 60, 25), 2)
+    rot_body = pygame.transform.rotate(body_surf, deg)
+    screen.blit(rot_body, rot_body.get_rect(center=(x, y)).topleft)
+
+    nose_surf = pygame.Surface((20, 20), pygame.SRCALPHA)
+    pygame.draw.circle(nose_surf, COLORS["rocket_dark"], (10, 10), 8)
+    rot_nose = pygame.transform.rotate(nose_surf, deg)
+    nx = x + 25 * math.cos(angle)
+    ny = y + 25 * math.sin(angle)
+    screen.blit(rot_nose, rot_nose.get_rect(center=(nx, ny)).topleft)
+
+    wx = x + 10 * math.cos(angle)
+    wy = y + 10 * math.sin(angle)
+    pygame.draw.circle(screen, COLORS["window"], (int(wx), int(wy)), 6)
+    pygame.draw.circle(screen, (255, 255, 255), (int(wx), int(wy)), 6, 1)
+
+player_x, player_y = WIDTH//2, HEIGHT//2
+bullets, enemies = [], []
+score, state = 0, "START"
+stars = [[random.randint(0, WIDTH), random.randint(0, HEIGHT)] for _ in range(50)]
+
+running = True
+while running:
+    screen.fill(COLORS["space"])
+    for s in stars: pygame.draw.circle(screen, (120, 120, 180), s, 1)
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT: running = False
+        if event.type == pygame.MOUSEBUTTONDOWN and state == "PLAYING":
+            mx, my = pygame.mouse.get_pos()
+            bullets.append(Bullet(player_x, player_y, math.atan2(my - player_y, mx - player_x)))
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            if state in ["START", "GAMEOVER"]:
+                score, enemies, bullets, state = 0, [], [], "PLAYING"
+
+    if state == "START":
+        screen.blit(font_title.render("GALACTIC QUEEN", True, COLORS["rocket_body"]), (WIDTH//2 - 230, HEIGHT//2 - 80))
+        screen.blit(font_ui.render("Press SPACE to Start ✨", True, COLORS["text"]), (WIDTH//2 - 130, HEIGHT//2 + 20))
+
+    elif state == "PLAYING":
+        mx, my = pygame.mouse.get_pos()
+        angle = math.atan2(my - player_y, mx - player_x)
+        draw_rocket(player_x, player_y, angle)
+        if random.randint(1, 35) == 1: enemies.append(Enemy())
+        for e in enemies[:]:
+            e.update(player_x, player_y); e.draw()
+            if math.hypot(e.x-player_x, e.y-player_y) < 35: state = "GAMEOVER"
+            for b in bullets[:]:
+                if math.hypot(e.x-b.x, e.y-b.y) < 30: e.alive = b.alive = False; score += 1
+            if not e.alive: enemies.remove(e)
+        for b in bullets[:]:
+            b.update(); b.draw()
+            if not b.alive: bullets.remove(b)
+        screen.blit(font_ui.render(f"Score: {score}", True, COLORS["text"]), (20, 20))
+
+    elif state == "GAMEOVER":
+        screen.blit(font_title.render("MISSION FAILED", True, COLORS["rocket_body"]), (WIDTH//2 - 210, HEIGHT//2 - 80))
+        screen.blit(font_ui.render(f"Final Score: {score} | SPACE to Restart", True, COLORS["text"]), (WIDTH//2 - 200, HEIGHT//2 + 20))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()

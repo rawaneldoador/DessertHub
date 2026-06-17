@@ -1,0 +1,1114 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+:root{
+    --pink-clr: #e1a1ad;
+    --white-clr: #ffffff;
+    --black-color: #000000;
+    --gray--clr: #636363;
+    --light--gray-clr: #C4C4C4;
+    --dawn-pink-clr: #fae7e5;
+    --frosted-mint-clr: #DCFEF9;
+}  
+
+/* Header Part */
+
+.logo-txt{
+     font-size: 1.5rem;
+     color: var(--pink-clr);
+     font-weight: bold;
+}
+
+a{
+    text-decoration: none;
+}
+
+span{
+    color: var(--black-color);
+}
+
+.navlist{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+} 
+
+li{
+    list-style: none;
+}
+
+.navlinks{
+    color: var(--black-color);
+    font-weight: 500;
+}
+
+.active,
+.navlinks:hover{
+    color: var(--pink-clr);
+}
+
+.icon-link{
+    background: var(--pink-clr);
+    width: 2.3rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    display: inline-block;
+    text-align: center;
+    line-height: 2.3rem;
+    transition:  0.3s ease-in-out;
+}
+
+.icon-link:hover{
+    transform: translatey(-10%) ;
+}
+
+
+.fa-solid,
+.fa-brands{
+    font-size: 1.1rem;
+    color: var(--white-clr);
+
+}
+
+header{
+    height: 13vh;
+}
+
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%; 
+}
+
+.container{
+    width: 80%;
+    margin: auto;
+}
+
+.hamburger{
+    cursor: pointer;
+}
+
+.burger{
+    background: var(--black-color);
+    width: 2.3rem;
+    height: 0.25rem;
+    margin: 0.3rem 0;
+    border-radius: 2rem;
+}
+
+@media (max-width: 768px) {
+
+    .navlist {
+        position: absolute;
+        top: 100%; /* تحت النافبار مباشرة */
+        right: 0;  /* تخليها تحت البرجر (لو البرجر على اليمين) */
+        width: 100px;
+
+        background-color: white;
+        border-radius: 10px;
+        padding: 15px;
+
+        display: none;
+        flex-direction: column;
+        align-items: center;
+
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        z-index: 1001;
+    }
+
+    .navlist li {
+        margin: 10px 0;
+    }
+
+    .navlist.active {
+        display: flex;
+    }
+}
+
+    .navbar {
+    position: relative;
+    z-index: 1000;
+}
+
+
+/* Section Part */ 
+
+/* Hero Section */
+
+.hero-section{
+    height: calc(100vh - 13vh);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content{
+    flex: 1;
+
+}
+
+.image-container{
+    flex: 1;
+    position: relative;
+}
+
+.image-container::before{
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    background: var(--dawn-pink-clr);
+    width: 100%;
+    height: 100%; 
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(70px); 
+}
+
+img{
+    max-width: 80%;
+     height: auto;
+ }
+
+h1{
+
+    font-size: 3rem; 
+    line-height: 3.5rem;
+    margin-top: 1rem;
+ }
+
+ .watch{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; 
+ }
+
+ p{
+    color: var(--gray--clr);
+    margin-block: 1.5rem;
+    max-width: 500px;
+    font-size: 0.8rem;
+ }
+.btn-container{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.button,
+.form-btn{
+    background: var(--pink-clr);
+    color: var(--white-clr);
+    padding: 0.55rem 1.5rem;
+    border: .1rem solid var(--pink-clr);
+    border-radius: 5rem;
+    font-size: 1rem;
+}
+
+/* تنسيق الزرار في حالته العادية */
+.button-fly {
+    padding: 12px 25px;
+    background-color: #ffb6c1; /* لونك الوردي الأساسي */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease; /* ده بيخلي الحركة ناعمة مش مفاجئة */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* ظل خفيف عشان يبان إنه بارز */
+}
+
+/* تأثير "الطفو" لما الماوس يجي فوق الزرار (Hover) */
+.button-fly:hover,
+.form-btn:hover {
+    background-color: #5c5757; /* تغيير الدرجة لوردي أغمق شوية */
+    transform: translateY(-5px); /* بيحرك الزرار لفوق 5 بكسل كأنه بيطفو */
+    box-shadow: 0 8px 15px rgba(255, 182, 193, 0.4); /* بيكبر الظل عشان يبان إنه بعد عن الأرض */
+}
+
+/* تأثير "الضغط" لما تدوسي كليك فعلياً (Active) */
+.button-fly:active {
+    transform: translateY(-2px); /* بينزل لتحت شوية كأنك ضغطتي عليه */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* الظل بيصغر عشان يبان إنه لزق في الصفحة */
+    background-color: #ff8095; /* لون أغمق زيادة لحظة الضغط */
+}
+
+
+
+[data-type='bordered-btn']{
+    background: transparent;
+    color: var(--pink-clr);
+}
+
+
+/*Store Section*/
+
+
+.other-section{
+    padding-block: 5rem;
+}
+
+.row-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5rem;
+}
+
+.column-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h2{
+    font-size: 1.8rem;
+}
+
+[data-type='center-text']{
+    text-align: center;
+    max-width: 600px;
+    margin-block: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.card-container{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8rem;
+    margin-top: 2rem;
+
+}
+
+.column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.card{
+    
+    width: 5.5rem;
+    text-align: center;
+    border-radius: 1rem;
+    padding-block: 1.5rem;
+    box-shadow: rgba(0, 0, 0, 0.16)
+    0px 1px 4px;
+    transition: .3s ease-in-out;
+}
+
+[data-type='category']{
+    padding-block: 2.5rem;
+}
+
+.card:hover{
+    box-shadow: rgba(50, 50, 93, 0.25)
+    0px 13px 20px -5px,
+    rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+/*About Section*/
+
+.About-logo-txt{
+    font-size: 2.5rem;
+     color: var(--pink-clr);
+     font-weight: bold;
+
+}
+
+/*Feature Food*/
+
+.cards-container2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5rem;
+    margin-top: 2rem;
+}
+
+.cards{
+    width: 15rem;
+    text-align: center;
+    border-radius: 1rem;
+    padding-block: 1rem;
+    box-shadow: rgba(0, 0, 0, 0.16)
+    0px 1px 4px;
+    transition: .3s ease-in-out;
+
+}
+
+
+.cards:hover{
+    box-shadow: rgba(50, 50, 93, 0.25)
+    0px 13px 20px -5px,
+    rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+[data-type='item']{
+    padding-bottom: 1.5rem;
+}
+
+.image-part{
+    width: 100%;
+    height: 10rem;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.detail{
+    margin-top: 1rem;
+}
+
+/*Best food section*/
+
+.rating img{
+    width: 6rem;
+}
+
+.rating h4{
+    color: var(--pink-clr);
+    font-size: 1.3rem;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+/*Newsletter Section*/
+
+.from-container{
+    margin-top: 1.5rem;
+    border: .2rem solid var(--light--gray-clr);
+    height: 3.5rem;
+    border-radius: 5rem;
+    padding: .25rem;
+}
+
+input[type='email']{
+    height: 100%;
+    border-radius: 5rem 0 0 5rem;
+    border : none;
+    font-size: 1rem;
+    padding-left: 1rem;
+}
+
+input:focus{
+    outline: none;
+}
+
+/*Footer Section*/
+
+.footer{
+    margin-bottom: 1rem; ;
+}
+
+.footer-list{
+    margin-top: 1rem;
+}
+
+.footer-list li{
+    margin-block: .5rem;
+}
+
+[data-type='balanced-text']{
+    max-width: 300px;
+
+}
+
+footer {
+    background: var(--dawn-pink-clr);
+    color: var(--black-color);
+    padding: 2rem 0;
+}
+
+footer a {
+    color: var(--gray--clr);
+    font-size: small;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    color: var(--pink-clr);
+}
+
+footer h4 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.cards-container3{
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap; 
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.line{
+    width: 100%;
+    height:.09rem;
+    background: var(--light--gray-clr);
+    margin-block: 2rem ;
+}
+
+/*Menu Page*/
+
+
+/* --- Menu Section --- */
+
+.category-group {
+    margin-top: 7rem; /* زودت المسافة شوية عشان الأقسام تتنفس */
+}
+
+.category-title {
+    font-size: 2.2rem;
+    color: var(--black-color);
+    border-bottom: 4px solid var(--pink-clr);
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    padding-bottom: 8px;
+    text-transform: capitalize;
+}
+
+/* تعديل الكروت الأساسي */
+.cards {
+    height: auto; 
+    min-height: 420px; /* ضمان تساوى الكروت في الصف الواحد */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* بيخلي الزرار دايماً تحت في نفس المستوى */
+    padding-bottom: 1.5rem;
+    background: var(--white-clr);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.cards .detail h4 {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    color: var(--black-color);
+}
+
+/* السعر للأصناف اللي مفيهاش خيارات (زي الكوكيز) */
+.cards .detail p {
+    font-weight: 600;
+    color: var(--pink-clr);
+    margin-block: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* --- FULL OR PIECE Styles --- */
+
+.size-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-block: 15px;
+    padding-left: 20px; 
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--gray--clr);
+    transition: 0.3s;
+}
+
+.option-item:hover {
+    color: var(--pink-clr);
+}
+
+.option-item input[type="radio"] {
+    accent-color: var(--pink-clr); 
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.option-item span {
+    color: var(--black-color); 
+    font-weight: 500;
+}
+
+/* --- Buttons --- */
+
+/* الحاوية الجديدة للتحكم والزر */
+.add-to-cart-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto; /* يجعله دائماً في أسفل الكارت */
+    padding: 0 10px;
+    width: 100%;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    background: #f8f8f8; /* لون خلفية هادئ */
+    border: 1px solid var(--pink-clr);
+    border-radius: 20px;
+    padding: 2px 5px;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    color: var(--pink-clr);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 25px;
+}
+
+.qty-number {
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.add-btn {
+    background: var(--pink-clr);
+    color: var(--white-clr);
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    flex: 1;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: var(--black-color);
+}
+/* --- Images --- */
+
+.image-part {
+    width: 100%;
+    height: 180px; /* توحيد ارتفاع الصور */
+    overflow: hidden;
+}
+
+.image-part img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s transform;
+}
+
+.cards:hover .image-part img {
+    transform: scale(1.1);
+}
+
+/*About Page*/
+
+.about-hero {
+            background-color: #fff5f6;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .about-hero h1 {
+            font-size: 40px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .about-hero span {
+            color: #ffb6c1;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 15px 15px 0 #ffb6c1; /* حركة جمالية باللون الوردي */
+        }
+
+        .mission-vision {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 50px;
+            background: #fafafa;
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .box {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .box i {
+            font-size: 40px;
+            color: #ffb6c1;
+            margin-bottom: 15px;
+        }
+
+        .team-section {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .team-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .team-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            width: 200px;
+            transition: 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #ffb6c1;
+        }
+
+        .team-card h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .team-card span {
+            color: #ffb6c1;
+            font-size: 14px;
+        }
+/*Signup Page*/
+
+.signup-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            padding: 40px 20px;
+        }
+        .signup-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .signup-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .signup-card p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+            text-align: left;
+        }
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffb6c1; /* اللون الوردي الأساسي */
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .input-group input:focus {
+            border-color: #ffb6c1;
+            box-shadow: 0 0 5px rgba(255, 182, 193, 0.5);
+        }
+        .signup-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #ffb6c1;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .signup-btn:hover {
+            background-color: #ff99aa;
+            transform: translateY(-2px);
+        }
+        .extra-links {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .extra-links a {
+            color: #ffb6c1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+        /* تنسيق خاص لخانة الـ Checkbox */
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #666;
+            margin: 15px 0;
+        }
+        
+        .terms input {
+            accent-color: #ffb6c1;
+        }
+
+
+/*Login Page*/
+
+.login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 20px;
+        }
+        .login-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-card h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .login-card p {
+            color: #777;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            text-align: left;
+        }
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffb6c1; /* اللون الوردي بتاعك */
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #ffb6c1;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #ffb6c1;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-btn:hover {
+            background-color: #ff99aa;
+        }
+        .extra-links {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .extra-links a {
+            color: #ffb6c1;
+            text-decoration: none;
+        }
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+/*Restaurant Page*/
+
+.res-hero {
+            height: 50vh;
+            background: linear-gradient(var(--pink-clr), var(--light--gray-clr)), url('place-your-main-image-here.jpg'); /* حطي صورة المطعم هنا */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+        }
+
+        .res-hero h1 { font-size: 50px; }
+
+        .amenities {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .amenity-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            width: 250px;
+            border-bottom: 5px solid #ffb6c1;
+        }
+
+        .amenity-card i {
+            font-size: 40px;
+            color: #ffb6c1;
+            margin-bottom: 15px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background-color: var(--dawn-pink-clr); /* مكان الصورة */
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reservation-section {
+            background-color: #fff5f6;
+            padding: 60px 20px;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .res-form {
+            max-width: 600px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .res-form input, .res-form select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .res-form button {
+            grid-column: span 2;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .res-form { grid-template-columns: 1fr; }
+            .res-form button { grid-column: span 1; }
+        }
+
+/*Ordar Page*/
+        /* تنسيقات صفحة الـ Order والـ Checkout */
+
+.order-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+
+.cart-summary, .checkout-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    gap: 15px;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.item-info { 
+    flex: 1; 
+    margin-left: 10px; 
+}
+
+.item-info h4 { 
+    margin-bottom: 5px; 
+    color: #333; 
+}
+
+.item-info span { 
+    color: #ffb6c1; 
+    font-weight: bold; 
+}
+
+/* تنسيق زر الحذف (Trash Icon) */
+.remove-item-btn {
+    display: inline-flex; /* يضمن توسيط الأيقونة */
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;      /* تحديد مساحة للضغط */
+    min-height: 30px;
+    background: rgb(189, 26, 26);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove-item-btn:hover {
+    color: #cc0000 !important;
+    transform: scale(1.2);
+}
+
+/* تنسيق الفورم */
+.form-group { 
+    margin-bottom: 15px; 
+}
+
+.form-group label { 
+    display: block; 
+    margin-bottom: 5px; 
+    font-weight: bold; 
+    color: #555; 
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* الحساب النهائى */
+.total-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed #ffb6c1;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.final-total { 
+    color: #ffb6c1; 
+    font-weight: bold; 
+    font-size: 22px; 
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 15px;
+    background: #ffb6c1;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.confirm-btn:hover { 
+    background: #ff99aa; 
+}
+
+/* جعل الصفحة متوافقة مع الموبايل */
+@media (max-width: 900px) {
+    .order-container { 
+        grid-template-columns: 1fr; 
+    }
+}

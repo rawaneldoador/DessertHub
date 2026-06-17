@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DessertHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+       
+        
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar container">
+            <div class="logo">
+                <a href="index.html" class="logo-txt">Dessert<span>Hub.</span></a>
+            </div>
+            <ul class="navlist">  
+                <li><a href="index.html" class="navlinks">Home</a></li>
+                <li><a href="about.html" class="navlinks">About</a></li>
+                <li><a href="menu.html" class="navlinks">Menu</a></li>
+                <li><a href="Order.html" class="navlinks">Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="login-container">
+        <div class="login-card">
+            <h2>Welcome Back!</h2>
+            <p>Login to treat yourself with sweets</p>
+            
+            <form action="#" onsubmit="login(event)">
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input id="loginEmail" type="email" placeholder="Email Address" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="loginPassword" type="password" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <div class="extra-links">
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                <p><a href="#">Forgot Password?</a></p>
+            </div>
+        </div>
+    <script src="main.js"></script>
+    </main>
+
+    <footer style="text-align: center; padding: 20px;">
+        <p>&copy; 2026 DessertHub. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
